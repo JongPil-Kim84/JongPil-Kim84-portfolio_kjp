@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>김종필 | HR 인사총무 전문가</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --navy: #0F2545;
+    --blue: #1E4D8C;
+    --blue-mid: #2B65B8;
+    --gold: #C9973A;
+    --gold-light: #E8B84B;
+    --bg: #F8F9FC;
+    --bg-alt: #EEF2F9;
+    --text: #1A1A2E;
+    --text-muted: #5A6070;
+    --white: #FFFFFF;
+    --border: #D4DCE8;
+    --card-shadow: 0 2px 16px rgba(15,37,69,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(15,37,69,0.97);
+    backdrop-filter: blur(12px);
+    padding: 0 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+    border-bottom: 1px solid rgba(201,151,58,0.25);
+  }
+  .nav-name {
+    font-size: 16px; font-weight: 700; color: var(--white); letter-spacing: 0.05em;
+  }
+  .nav-name span { color: var(--gold); }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7); text-decoration: none;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: calc(100vh - 60px);
+    background: linear-gradient(135deg, var(--navy) 0%, #162E58 65%, #1a3a6e 100%);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 48px 0;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -30%; right: -5%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(201,151,58,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 960px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 190px; gap: 48px; align-items: center;
+  }
+  .hero-eyebrow {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.2em;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 16px;
+  }
+  .hero-name {
+    font-size: clamp(56px, 8vw, 88px); font-weight: 900;
+    color: var(--white); line-height: 1.0; letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .hero-name-en {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; font-weight: 400;
+    color: rgba(255,255,255,0.38); letter-spacing: 0.12em;
+    margin-bottom: 22px;
+  }
+  .hero-title {
+    font-size: 20px; font-weight: 600; color: rgba(255,255,255,0.9);
+    margin-bottom: 6px;
+  }
+  .hero-sub {
+    font-size: 13px; color: rgba(255,255,255,0.45); margin-bottom: 28px;
+  }
+  .hero-badges {
+    display: flex; flex-wrap: nowrap; gap: 8px; margin-bottom: 0;
+  }
+  .badge {
+    padding: 5px 13px;
+    border: 1px solid rgba(201,151,58,0.4);
+    border-radius: 2px;
+    font-size: 11.5px; font-weight: 500; color: rgba(255,255,255,0.75);
+    letter-spacing: 0.02em;
+    background: rgba(201,151,58,0.08);
+    white-space: nowrap;
+  }
+  .hero-stats { display: none; }
+  .hero-stat-val { display: none; }
+  .hero-stat-label { display: none; }
+
+  /* Hero right — profile photo */
+  .hero-right {
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    flex-shrink: 0;
+  }
+  .hero-photo-wrap {
+    position: relative;
+    width: 170px; height: 210px;
+  }
+  .hero-photo-wrap::before {
+    content: '';
+    position: absolute; inset: -5px;
+    border: 1px solid rgba(201,151,58,0.4);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero-photo-wrap::after {
+    content: '';
+    position: absolute; bottom: -8px; right: -8px;
+    width: 48px; height: 48px;
+    background: rgba(201,151,58,0.15);
+    z-index: 0;
+  }
+  .hero-photo {
+    width: 170px; height: 210px;
+    object-fit: cover; object-position: center top;
+    display: block;
+    position: relative; z-index: 1;
+    filter: grayscale(8%) contrast(1.04);
+  }
+  .hero-photo-label {
+    font-size: 9px; letter-spacing: 0.14em; color: rgba(255,255,255,0.3);
+    text-transform: uppercase; text-align: center;
+  }
+  .scroll-line { display: none; }
+  .scroll-label { display: none; }
+
+  .hero-info-mini {
+    width: 100%;
+    margin-top: 4px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(201,151,58,0.2);
+  }
+  .hero-info-row {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; padding: 4px 0;
+  }
+  .hero-info-row span { color: rgba(255,255,255,0.4); }
+  .hero-info-row b {
+    color: rgba(255,255,255,0.85); font-weight: 600;
+    font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+  }
+
+  /* ── NUMBERS inside HERO bottom ── */
+  .hero-numbers {
+    max-width: 960px; margin: 32px auto 0; width: 100%;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid rgba(201,151,58,0.2);
+    padding: 28px 0 36px;
+    gap: 0;
+  }
+  .hero-num-item {
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.07);
+    padding: 0 16px;
+  }
+  .hero-num-item:last-child { border-right: none; }
+  .hero-num-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 38px; font-weight: 600; color: var(--gold-light);
+    line-height: 1; margin-bottom: 6px;
+  }
+  .hero-num-desc {
+    font-size: 12px; color: rgba(255,255,255,0.55); line-height: 1.5;
+  }
+  .hero-num-sub {
+    font-size: 10px; color: rgba(255,255,255,0.28); margin-top: 3px;
+  }
+
+  /* ── SECTION COMMON ── */
+    /* ── SECTION COMMON ── */
+  section { padding: 80px 48px; }
+  .section-inner { max-width: 960px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
+  }
+  .section-heading {
+    font-size: 32px; font-weight: 800; color: var(--navy);
+    margin-bottom: 40px; letter-spacing: -0.02em;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--navy);
+  }
+
+  /* ── NUMBERS / IMPACT ── */
+  .numbers-section {
+    background: var(--navy);
+    padding: 60px 48px;
+  }
+  .numbers-grid {
+    max-width: 960px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .number-card {
+    background: var(--navy);
+    padding: 36px 28px;
+    text-align: center;
+    position: relative;
+  }
+  .number-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 20%; right: 20%;
+    height: 1px; background: rgba(201,151,58,0.2);
+  }
+  .number-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 44px; font-weight: 600; color: var(--gold-light);
+    line-height: 1; margin-bottom: 8px;
+  }
+  .number-desc {
+    font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.5;
+  }
+
+  /* ── STRENGTHS ── */
+  .strengths-section { background: var(--bg); }
+  .strengths-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  .strength-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--navy);
+    padding: 28px 24px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .strength-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--card-shadow);
+  }
+  .strength-icon {
+    font-size: 24px; margin-bottom: 14px;
+  }
+  .strength-title {
+    font-size: 15px; font-weight: 700; color: var(--navy);
+    margin-bottom: 8px; line-height: 1.4;
+  }
+  .strength-desc {
+    font-size: 13px; color: var(--text-muted); line-height: 1.7;
+  }
+
+  /* ── TIMELINE / CAREER ── */
+  .career-section { background: var(--bg-alt); }
+
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 20px; top: 8px; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--blue), transparent);
+  }
+
+  .timeline-item {
+    padding-left: 60px; margin-bottom: 48px; position: relative;
+  }
+  .timeline-dot {
+    position: absolute; left: 12px; top: 8px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 3px solid var(--blue);
+    z-index: 1;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .timeline-item:hover .timeline-dot {
+    background: var(--gold); border-color: var(--gold);
+  }
+
+  .timeline-header {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue);
+    padding: 20px 24px;
+    margin-bottom: 0;
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    transition: border-color 0.2s;
+  }
+  .timeline-header:hover { border-left-color: var(--gold); }
+  .timeline-header.open { border-left-color: var(--gold); }
+
+  .tl-company { font-size: 18px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+  .tl-role { font-size: 13px; color: var(--text-muted); }
+  .tl-meta { text-align: right; flex-shrink: 0; margin-left: 20px; }
+  .tl-period {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--blue-mid); font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .tl-size { font-size: 12px; color: var(--text-muted); }
+  .tl-toggle {
+    width: 24px; height: 24px; flex-shrink: 0;
+    margin-left: 16px; margin-top: 2px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-muted); font-size: 18px;
+    transition: transform 0.25s;
+  }
+  .timeline-header.open .tl-toggle { transform: rotate(45deg); color: var(--gold); }
+
+  .timeline-body {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-left: 4px solid var(--gold);
+    padding: 0 24px;
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+  }
+  .timeline-body.open {
+    max-height: 1200px;
+    padding: 20px 24px 24px;
+  }
+
+  .task-group { margin-bottom: 18px; }
+  .task-title {
+    font-size: 13px; font-weight: 700; color: var(--blue);
+    margin-bottom: 6px; display: flex; align-items: center; gap: 6px;
+  }
+  .task-title::before {
+    content: ''; display: block;
+    width: 4px; height: 14px;
+    background: var(--gold); flex-shrink: 0;
+  }
+  .task-list { padding-left: 16px; }
+  .task-list li {
+    font-size: 13px; color: var(--text-muted);
+    margin-bottom: 4px; line-height: 1.65;
+  }
+  .highlight {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; font-weight: 600;
+    color: var(--gold);
+    background: rgba(201,151,58,0.08);
+    padding: 1px 5px;
+    border-radius: 2px;
+  }
+
+  /* ── SKILLS ── */
+  .skills-section { background: var(--bg); }
+  .skills-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+  }
+  .skill-group-title {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--blue);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .skill-item {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 10px;
+  }
+  .skill-name { font-size: 13px; color: var(--text); }
+  .skill-bar-wrap {
+    width: 160px; height: 4px;
+    background: var(--border); border-radius: 2px; overflow: hidden;
+  }
+  .skill-bar {
+    height: 100%; border-radius: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--gold));
+    width: 0; transition: width 1s ease;
+  }
+
+  /* ── PHILOSOPHY ── */
+  .philosophy-section {
+    background: linear-gradient(135deg, var(--navy) 0%, #162E58 100%);
+    padding: 80px 48px;
+  }
+  .philosophy-inner { max-width: 960px; margin: 0 auto; }
+  .philosophy-section .section-heading { color: var(--white); border-color: var(--gold); }
+  .philosophy-section .section-label { color: var(--gold); }
+
+  .philosophy-blocks {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background: rgba(255,255,255,0.08);
+  }
+  .philosophy-block {
+    background: rgba(255,255,255,0.04);
+    padding: 36px 28px;
+  }
+  .philo-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--gold); letter-spacing: 0.1em;
+    margin-bottom: 14px;
+  }
+  .philo-title {
+    font-size: 17px; font-weight: 700; color: var(--white);
+    margin-bottom: 12px; line-height: 1.4;
+  }
+  .philo-text {
+    font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.75;
+  }
+
+  /* ── ABOUT / INFO ── */
+  .about-section { background: var(--bg-alt); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+  }
+  .info-table { width: 100%; border-collapse: collapse; }
+  .info-table tr { border-bottom: 1px solid var(--border); }
+  .info-table td {
+    padding: 12px 0; vertical-align: top;
+    font-size: 13.5px;
+  }
+  .info-table td:first-child {
+    font-weight: 700; color: var(--navy);
+    width: 100px; padding-right: 16px;
+  }
+  .info-table td:last-child { color: var(--text-muted); }
+
+  .edu-item { margin-bottom: 20px; }
+  .edu-degree { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+  .edu-school { font-size: 13px; color: var(--text-muted); }
+  .edu-period {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--gold); font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080F1E;
+    padding: 40px 48px;
+    text-align: center;
+  }
+  .footer-inner { max-width: 960px; margin: 0 auto; }
+  .footer-name { font-size: 20px; font-weight: 800; color: var(--white); margin-bottom: 6px; }
+  .footer-title { font-size: 13px; color: rgba(255,255,255,0.4); margin-bottom: 20px; }
+  .footer-link {
+    display: inline-block;
+    padding: 10px 28px;
+    border: 1px solid var(--gold);
+    color: var(--gold); text-decoration: none;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
+    transition: background 0.2s, color 0.2s;
+  }
+  .footer-link:hover { background: var(--gold); color: var(--navy); }
+  .footer-copy { margin-top: 32px; font-size: 11px; color: rgba(255,255,255,0.2); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { gap: 16px; }
+    section, .numbers-section, .philosophy-section, footer { padding: 60px 20px; }
+    .hero { padding: 80px 20px 60px; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-right { display: flex; margin: 0 auto 24px; }
+    .hero-name { font-size: 48px; }
+    .hero-stats { gap: 24px; }
+    .numbers-grid { grid-template-columns: repeat(2, 1fr); }
+    .strengths-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .philosophy-blocks { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-links">
+    <a href="#impact">성과</a>
+    <a href="#strengths">핵심역량</a>
+    <a href="#career">경력</a>
+    <a href="#philosophy">철학</a>
+    <a href="#about">기본정보</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">HR Professional · 인사총무 전문가</div>
+      <h1 class="hero-name">김종필</h1>
+      <div class="hero-name-en">JONGPIL KIM</div>
+      <div class="hero-title">인사총무 팀장 / HR Manager</div>
+      <div class="hero-sub">총 경력 14년 2개월 · 서울시 중랑구</div>
+      <div class="hero-badges">
+        <span class="badge">Zero-Base HR 구축</span>
+        <span class="badge">합병·구조개편 통합</span>
+        <span class="badge">500명↑ 급여·노무</span>
+        <span class="badge">더존 ERP</span>
+        <span class="badge">AI 활용 HR</span>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-photo-wrap">
+        <img class="hero-photo" src="data:image/jpeg;base64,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" alt="김종필 프로필 사진">
+      </div>
+      <div class="hero-photo-label">김 종 필 · HR Manager</div>
+      <div class="hero-info-mini">
+        <div class="hero-info-row"><span>생년월일</span><b>1984.06.18 (만 41세)</b></div>
+        <div class="hero-info-row"><span>희망연봉</span><b>7,000만원</b></div>
+        <div class="hero-info-row"><span>입사가능일</span><b>협의 후 4주 이내</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-numbers" id="impact">
+    <div class="hero-num-item">
+      <div class="hero-num-val" data-count="1200">0</div>
+      <div class="hero-num-desc">만원 / 연간 절감</div>
+      <div class="hero-num-sub">급여시스템 인하우스 전환</div>
+    </div>
+    <div class="hero-num-item">
+      <div class="hero-num-val" data-count="40">0</div>
+      <div class="hero-num-desc">% 급여 리드타임 단축</div>
+      <div class="hero-num-sub">5일 → 3일</div>
+    </div>
+    <div class="hero-num-item">
+      <div class="hero-num-val">4.2</div>
+      <div class="hero-num-desc">/ 5.0 임직원 만족도</div>
+      <div class="hero-num-sub">합병 후 HR 통합 프로젝트</div>
+    </div>
+    <div class="hero-num-item">
+      <div class="hero-num-val" data-count="6">0</div>
+      <div class="hero-num-desc">개월 내 법인 통합 완료</div>
+      <div class="hero-num-sub">노무 리스크 Zero 유지</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="section-inner">
+    <div class="section-label">About</div>
+    <h2 class="section-heading">기본 정보</h2>
+    <div class="about-grid">
+      <div>
+        <table class="info-table">
+          <tr><td>생년월일</td><td>1984년 06월 18일 (만 41세)</td></tr>
+          <tr><td>거주지</td><td>서울시 중랑구</td></tr>
+          <tr><td>최종연봉</td><td>6,500만원 (식대별도)</td></tr>
+          <tr><td>희망연봉</td><td>7,000만원</td></tr>
+          <tr><td>입사가능일</td><td>채용확정 후 약 4주 이내 (협의 가능)</td></tr>
+          <tr><td>병역</td><td>육군 만기전역 (2004.07 – 2006.07)</td></tr>
+          <tr><td>포트폴리오</td><td><a href="https://jongpil-kim84.github.io/portfolio/" target="_blank" style="color:var(--blue)">jongpil-kim84.github.io/portfolio</a></td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="skill-group-title">학력 사항</div>
+        <div class="edu-item">
+          <div class="edu-period">2011.03 – 2013.02</div>
+          <div class="edu-degree">경희대학교</div>
+          <div class="edu-school">경영학과 편입·졸업 (학사)</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-period">2003.03 – 2008.02</div>
+          <div class="edu-degree">명지전문대학교</div>
+          <div class="edu-school">산업시스템경영 졸업 (전문학사)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRENGTHS -->
+<section class="strengths-section" id="strengths">
+  <div class="section-inner">
+    <div class="section-label">Core Competency</div>
+    <h2 class="section-heading">핵심 역량</h2>
+    <div class="strengths-grid">
+      <div class="strength-card">
+        <div class="strength-icon">🏗️</div>
+        <div class="strength-title">HR 체계 Zero-Base 구축</div>
+        <div class="strength-desc">규정이 전무한 환경에서 인사관리규정·평가/보상체계·취업규칙·Pay Band를 신규 설계한 다수의 경험 보유. 제도 공백을 실행 가능한 체계로 전환하는 실전 전문성.</div>
+      </div>
+      <div class="strength-card">
+        <div class="strength-icon">🔀</div>
+        <div class="strength-title">합병·구조개편 HR 통합 총괄</div>
+        <div class="strength-desc">2개 합병 법인의 인사제도를 6개월 내 완전 통합 완료. 노무 리스크 Zero를 유지하며 임직원 만족도 4.2/5.0 달성. 변화관리와 이해관계자 커뮤니케이션 역량 검증.</div>
+      </div>
+      <div class="strength-card">
+        <div class="strength-icon">👥</div>
+        <div class="strength-title">대규모 현장직·다점포 인력관리</div>
+        <div class="strength-desc">정규직·계약직·일용직·알바 500명 이상의 급여 및 노무를 직접 관리. 유모멘트 291명, CJ엔시티 600명 규모 현장인력 운영 경험 보유.</div>
+      </div>
+      <div class="strength-card">
+        <div class="strength-icon">⚖️</div>
+        <div class="strength-title">노무 안정화 및 고용노동부 대응</div>
+        <div class="strength-desc">고용노동부 수시점검 대응, 진정서 처리, 노사협의회 운영 등 실전 경험. 주 52시간 대응, 장애인 고용체계, 퇴직연금(DB·DC) 도입 등 법령 대응 전문성.</div>
+      </div>
+      <div class="strength-card">
+        <div class="strength-icon">💻</div>
+        <div class="strength-title">급여시스템 인하우스 구축</div>
+        <div class="strength-desc">더존 iCUBE 인사급여 시스템 인하우스 구축으로 연 1,200만원 절감, 급여 처리 리드타임 40% 단축(5일→3일). Oracle ERP, 그룹웨어 도입·마이그레이션 경험.</div>
+      </div>
+      <div class="strength-card">
+        <div class="strength-icon">📊</div>
+        <div class="strength-title">사모펀드 DD·PE 체제 이해</div>
+        <div class="strength-desc">사모펀드 매각 Due Diligence 인사총무 분야 직접 대응 경험. 인사제도·인건비·판관비·법무·계약서 실사 자료 전담. PE 인수 초기~후기 조직 운영 전반 이해.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREER TIMELINE -->
+<section class="career-section" id="career">
+  <div class="section-inner">
+    <div class="section-label">Work Experience</div>
+    <h2 class="section-heading">경력 사항 <small style="font-size:16px;font-weight:400;color:var(--text-muted)">총 14년 2개월</small></h2>
+
+    <div class="timeline">
+
+      <!-- 아티스트컴퍼니 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header" onclick="toggleTimeline(this)">
+          <div>
+            <div class="tl-company">아티스트컴퍼니</div>
+            <div class="tl-role">인사총무팀 · 차장/팀장</div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:4px">
+            <div class="tl-meta">
+              <div class="tl-period">2025.02 – 2025.12</div>
+              <div class="tl-size">매출 211억 · 임직원 85명</div>
+            </div>
+            <div class="tl-toggle">+</div>
+          </div>
+        </div>
+        <div class="timeline-body">
+          <div class="task-group">
+            <div class="task-title">① 합병 법인 인사제도 통합 프로젝트 총괄</div>
+            <ul class="task-list">
+              <li>2개 합병 법인의 급여체계·복리후생·평가제도 완전 통합</li>
+              <li>합병 후 <span class="highlight">6개월</span> 내 제도 통합 완료 → 임직원 만족도 <span class="highlight">4.2/5.0</span> 달성, 노무 리스크 <span class="highlight">Zero</span> 유지</li>
+            </ul>
+          </div>
+          <div class="task-group">
+            <div class="task-title">② Pay Band 체계 신규 구축</div>
+            <ul class="task-list">
+              <li>전 직원(85명) 직급별 보상체계 재설계 — 법인 간 급여 형평성 확보 및 시장 경쟁력 강화</li>
+              <li>임원/임직원 인사관리규정 통합 제정, 모성보호 강화 취업규칙 개정 및 관할청 신고 완료</li>
+            </ul>
+          </div>
+          <div class="task-group">
+            <div class="task-title">③ 급여시스템 인하우스 전환</div>
+            <ul class="task-list">
+              <li>더존 iCUBE 인사급여 시스템 구축 → 연 <span class="highlight">1,200만원</span> 절감 / 급여 리드타임 <span class="highlight">40% 단축</span> (5일→3일)</li>
+            </ul>
+          </div>
+          <div class="task-group">
+            <div class="task-title">④ 4대보험 통합 및 총무 운영</div>
+            <ul class="task-list">
+              <li>합병 법인 4대보험 통합 — 85명 자격 이전 완료 (오류율 0%, 법정기한 100% 준수)</li>
+              <li>본사·사업본부 이전 PM (예산 약 2억원) — 일정 준수율 100%, 무휴업 완료 / 시설관리 비용 <span class="highlight">15% 절감</span></li>
+              <li>전사 인사제도 설명회 3회 운영 (참석률 95%↑) / 부서별 Q&A 세션 진행</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 미니게이트 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header" onclick="toggleTimeline(this)">
+          <div>
+            <div class="tl-company">㈜미니게이트</div>
+            <div class="tl-role">경영관리본부 · 차장/팀장</div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:4px">
+            <div class="tl-meta">
+              <div class="tl-period">2023.10 – 2025.01</div>
+              <div class="tl-size">매출 140억 · 임직원 100명</div>
+            </div>
+            <div class="tl-toggle">+</div>
+          </div>
+        </div>
+        <div class="timeline-body">
+          <div class="task-group">
+            <div class="task-title">① 규정 Zero-Base 세팅</div>
+            <ul class="task-list">
+              <li>두 법인(미니게이트·아이피아) 인사관리규정 신규 수립, 전사 규정 체계 구축</li>
+              <li>2017년 이후 미진행된 노사협의회 재신고 및 근로자위원 선출, ESG 경영 초기 세팅</li>
+            </ul>
+          </div>
+          <div class="task-group">
+            <div class="task-title">② 인사기획 및 평가제도 개편</div>
+            <ul class="task-list">
+              <li>정성 → 정량(성과 위주) 평가제도 전환, KPI 기반 평가 안 수립 및 전사 설명회</li>
+              <li>연차촉진제 시행 안 수립 및 퇴직연금 미가입 이슈 검토·해결</li>
+            </ul>
+          </div>
+          <div class="task-group">
+            <div class="task-title">③ 급여 및 인사시스템 운영</div>
+            <ul class="task-list">
+              <li>정규직 100명 급여 처리 (2개 법인 통합), 원천세·연말정산 신고</li>
+              <li>그룹웨어 및 더존 도입·마이그레이션으로 인사 히스토리 관리 체계화</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 마제스티골프 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header" onclick="toggleTimeline(this)">
+          <div>
+            <div class="tl-company">마제스티골프코리아</div>
+            <div class="tl-role">기획인사팀 · 과장</div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:4px">
+            <div class="tl-meta">
+              <div class="tl-period">2019.09 – 2022.04</div>
+              <div class="tl-size">매출 1,200억 · 임직원 45명</div>
+            </div>
+            <div class="tl-toggle">+</div>
+          </div>
+        </div>
+        <div class="timeline-body">
+          <div class="task-group">
+            <div class="task-title">① 사모펀드 매각 TF 참여</div>
+            <ul class="task-list">
+              <li>PE 인수 후보 대상 실사 자료 전담 대응 (인사제도·인건비·판관비·법무·계약서 전반)</li>
+              <li>사모펀드 인수 초기~후기 조직 운영 — PE 체제 전환 프로세스 전반 이해</li>
+            </ul>
+          </div>
+          <div class="task-group">
+            <div class="task-title">② 법령 대응 및 평가·보상체계 구축</div>
+            <ul class="task-list">
+              <li>주 52시간 변경에 따른 근태관리 기준 수립, 고용노동부 수시점검 대응</li>
+              <li>정량·정성 지표 기반 부서별 KPI 배분 및 평가제도 도입, 연봉·인센티브 지급 체계 운영</li>
+            </ul>
+          </div>
+          <div class="task-group">
+            <div class="task-title">③ 총무 / IT / 법무</div>
+            <ul class="task-list">
+              <li>임대차 계약 관리 (본사·직영판매점·지방사업장), 전사 자산실사 연 2회</li>
+              <li>전사 계약서 클라우드 관리 시스템(법틀) 도입, 이사회·주주총회 의사록 작성</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 유모멘트 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header" onclick="toggleTimeline(this)">
+          <div>
+            <div class="tl-company">㈜유모멘트</div>
+            <div class="tl-role">인사팀 · 매니저</div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:4px">
+            <div class="tl-meta">
+              <div class="tl-period">2013.11 – 2019.09</div>
+              <div class="tl-size">매출 640억 · 임직원 291명</div>
+            </div>
+            <div class="tl-toggle">+</div>
+          </div>
+        </div>
+        <div class="timeline-body">
+          <div class="task-group">
+            <div class="task-title">① 창업 초기멤버 — 인사 시스템 Zero-Base 구축</div>
+            <ul class="task-list">
+              <li>직급체계·사내규정·취업규칙·노사협의회 신고 전반 신규 수립</li>
+              <li>2015년·2017년 아펠가모·라쿠치나 합병에 따른 인사제도 통합</li>
+            </ul>
+          </div>
+          <div class="task-group">
+            <div class="task-title">② 대규모 인력 채용 및 급여 운영</div>
+            <ul class="task-list">
+              <li>전 임직원 200명↑ 채용 총괄 (정규직·계약직·도급직·산학실습 루트 다양화)</li>
+              <li>급여 처리: 정규직 290명 + 일용직 300명 (<span class="highlight">총 500명↑</span>) / 포괄연봉제 전환, 퇴직연금(DB·DC) 도입</li>
+            </ul>
+          </div>
+          <div class="task-group">
+            <div class="task-title">③ 노무 관리</div>
+            <ul class="task-list">
+              <li>산업재해 발생 대응 (근로복지공단 점검 포함)</li>
+              <li>장애인 고용 체계 수립 — 고용부담금 절감 및 장려금 수령</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- CJ엔시티 -->
+      <div class="timeline-item" style="margin-bottom:0">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header" onclick="toggleTimeline(this)">
+          <div>
+            <div class="tl-company">CJ엔시티 (CJ푸드빌 계열사)</div>
+            <div class="tl-role">인사파트 · 매니저</div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:4px">
+            <div class="tl-meta">
+              <div class="tl-period">2010.02 – 2013.07</div>
+              <div class="tl-size">매출 1,100억 · 임직원 500명</div>
+            </div>
+            <div class="tl-toggle">+</div>
+          </div>
+        </div>
+        <div class="timeline-body">
+          <div class="task-group">
+            <div class="task-title">① 채용 및 인사운영</div>
+            <ul class="task-list">
+              <li>4개 사업군(컨벤션·웨딩연회·타워·FD) 채용 진행, 총 인원 약 <span class="highlight">600명</span> 관리</li>
+              <li>CJ제일제당센터 입주 프로젝트 참여 및 건물 관리, 전사 보험 관리 (화재·PL·임원배상 등)</li>
+            </ul>
+          </div>
+          <div class="task-group">
+            <div class="task-title">② 복리후생 및 조직문화</div>
+            <ul class="task-list">
+              <li>철도·항공 법인 제휴 기업 할인 제도 도입, 임직원 건강검진 운영</li>
+              <li>CJ 패밀리데이·동호회 페스티벌 기획, 정기 기부 참여율 <span class="highlight">100% 달성</span> (CJ 계열사 1위)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="section-inner">
+    <div class="section-label">Tools & Skills</div>
+    <h2 class="section-heading">보유 기술</h2>
+    <div class="skills-grid">
+      <div>
+        <div class="skill-group-title">ERP / HR 시스템</div>
+        <div class="skill-item">
+          <span class="skill-name">더존 iCUBE (인사급여·ERP)</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" data-width="95"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Oracle ERP</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" data-width="70"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">그룹웨어 도입·운영</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" data-width="85"></div></div>
+        </div>
+
+        <div class="skill-group-title" style="margin-top:28px">오피스 & AI</div>
+        <div class="skill-item">
+          <span class="skill-name">MS-Office (Excel·Word·PPT)</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" data-width="90"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Claude Cowork / Genspark</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" data-width="80"></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-title">HR 전문 영역</div>
+        <div class="skill-item">
+          <span class="skill-name">인사제도 설계·운영</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" data-width="98"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">급여·4대보험 실무</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" data-width="95"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">노무 관리·법령 대응</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" data-width="90"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">평가·보상체계 구축</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" data-width="88"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">총무·시설·법무 운영</span>
+          <div class="skill-bar-wrap"><div class="skill-bar" data-width="82"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy-section" id="philosophy">
+  <div class="philosophy-inner">
+    <div class="section-label">HR Philosophy</div>
+    <h2 class="section-heading">직무 철학</h2>
+    <div class="philosophy-blocks">
+      <div class="philosophy-block">
+        <div class="philo-num">01 · 가치관</div>
+        <div class="philo-title">HR의 고객은<br>내부 직원입니다</div>
+        <div class="philo-text">형식적인 평가와 제도를 넘어, 현장의 언어로 구성원과 소통하고 실질적인 변화를 만드는 것이 HR의 본질이라고 믿습니다. "백 명의 친구보다 한 명의 적을 만들지 말자"는 신념으로 신뢰를 쌓아왔습니다.</div>
+      </div>
+      <div class="philosophy-block">
+        <div class="philo-num">02 · 전문성</div>
+        <div class="philo-title">변화의 속도에<br>앞서 정비합니다</div>
+        <div class="philo-text">사모펀드 인수 Due Diligence 참여, 합병 법인 HR 통합 총괄, Zero-Base 구축이라는 세 가지 경험을 통해 조직 변화의 속도에 맞춰 HR 시스템을 선제적으로 정비하는 전문성을 갖추고 있습니다.</div>
+      </div>
+      <div class="philosophy-block">
+        <div class="philo-num">03 · 포부</div>
+        <div class="philo-title">구성원이 함께<br>성장하는 문화</div>
+        <div class="philo-text">공정한 평가·보상 체계와 노무 안정화를 바탕으로 구성원이 안심하고 일할 수 있는 환경을 만들고, 사업 성장 전략을 조직 내에서 실행할 수 있도록 HR 측면에서 뒷받침하겠습니다.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-name">김 종 필</div>
+    <div class="footer-title">인사총무 팀장 / HR Manager · 총 경력 14년 2개월</div>
+    <a class="footer-link" href="https://jongpil-kim84.github.io/portfolio/" target="_blank">포트폴리오 방문하기 →</a>
+    <div class="footer-copy">© 2026 Jongpil Kim. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  /* ── 타임라인 토글 ── */
+  function toggleTimeline(header) {
+    const body = header.nextElementSibling;
+    const isOpen = header.classList.contains('open');
+    // 모두 닫기
+    document.querySelectorAll('.timeline-header.open').forEach(h => {
+      h.classList.remove('open');
+      h.nextElementSibling.classList.remove('open');
+    });
+    if (!isOpen) {
+      header.classList.add('open');
+      body.classList.add('open');
+    }
+  }
+
+  /* ── 카운팅 애니메이션 ── */
+  function animateCount(el) {
+    const target = parseInt(el.dataset.count);
+    if (!target) return;
+    const duration = 1400;
+    const start = performance.now();
+    function step(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target).toLocaleString();
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = target.toLocaleString();
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ── 스킬바 애니메이션 ── */
+  function animateSkillBars() {
+    document.querySelectorAll('.skill-bar[data-width]').forEach(bar => {
+      bar.style.width = bar.dataset.width + '%';
+    });
+  }
+
+  /* ── IntersectionObserver ── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      // count elements
+      entry.target.querySelectorAll('[data-count]').forEach(el => {
+        if (!el.dataset.animated) {
+          el.dataset.animated = '1';
+          animateCount(el);
+        }
+      });
+      // skill bars
+      if (entry.target.querySelector('.skill-bar')) {
+        animateSkillBars();
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.hero, .skills-section').forEach(el => {
+    observer.observe(el);
+  });
+
+  /* ── 스크롤 시 nav 스타일 ── */
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.boxShadow = window.scrollY > 10
+      ? '0 2px 20px rgba(0,0,0,0.3)' : 'none';
+  });
+</script>
+</body>
+</html>
